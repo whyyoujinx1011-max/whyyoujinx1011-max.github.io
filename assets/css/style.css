@@ -2401,14 +2401,14 @@ a:hover {
 
 .related-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   margin-bottom: 18px;
 }
 
 .related-head .kicker {
-  margin: 0;
+  margin: 0 0 4px;
 }
 
 .related-head h2 {
