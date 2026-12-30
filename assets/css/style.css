@@ -888,6 +888,17 @@ a:hover {
   transform: scale(1.035);
 }
 
+/* Cover art swap: wide poster on desktop, 4:3 poster on phones */
+.cover-wide,
+.cover-tall {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cover-tall {
+  display: none;
+}
+
 .feat-body {
   display: flex;
   flex-direction: column;
@@ -2813,8 +2824,15 @@ a:hover {
   .feat-body {
     padding: 22px 20px 20px;
   }
-  .feat-cover {
-    aspect-ratio: 16 / 9;
+  .feat-cover,
+  .article-cover {
+    aspect-ratio: 4 / 3;
+  }
+  .cover-wide {
+    display: none;
+  }
+  .cover-tall {
+    display: block;
   }
   .mini-card {
     grid-template-columns: 104px minmax(0, 1fr);
@@ -2836,7 +2854,6 @@ a:hover {
     font-size: 15.5px;
   }
   .article-cover {
-    aspect-ratio: 16 / 9;
     border-radius: 16px;
     margin: 20px 0 24px;
   }
