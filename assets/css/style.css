@@ -602,8 +602,8 @@ a:hover {
 
 .featured-cover {
   position: relative;
-  min-height: 320px;
-  background: #dbeafe;
+  aspect-ratio: 560 / 460;
+  background: #1d4ed8;
   overflow: hidden;
 }
 
@@ -1852,8 +1852,6 @@ a:hover {
   }
   .featured-cover {
     order: -1;
-    min-height: 0;
-    aspect-ratio: 16 / 7;
   }
   .post-layout {
     grid-template-columns: 1fr;
