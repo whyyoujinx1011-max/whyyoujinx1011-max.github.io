@@ -7,7 +7,7 @@
   <meta name="description" content="ThinkPad 노트북 전원은 켜지고 CapsLock·F1 불빛이 보이는데 화면만 검을 때, Lenovo 공식 안내 기준으로 방전 확인, 전원 방전(하드 리셋), 긴급 리셋 홀, 그래픽 드라이버 재시작, 외부 모니터와 LCD 자가진단, 서비스 인계 기준까지 순서대로 정리했습니다.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://whyyoujinx1011-max.github.io/posts/thinkpad-black-screen-fix/">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#0e7a5f">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 
   <!-- Open Graph -->
@@ -29,8 +29,11 @@
   -->
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -97,73 +100,79 @@
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="체크노트 홈">
-        <span class="logo-mark" aria-hidden="true">✓</span>
-        <span class="brand-text">
-          <span class="brand-name">체크노트 <em>CheckNote</em></span>
-          <span class="brand-tagline">생활·IT·절세, 직접 검증해 정리하는 실전 노트</span>
-        </span>
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-word">체크노트</span>
+        <span class="brand-en">CheckNote</span>
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
         <a href="/">홈</a>
-        <a href="/#posts">글 목록</a>
+        <a href="/#cat-tax">절세·금융</a>
+        <a href="/#cat-gov">정부지원</a>
+        <a href="/#cat-it">IT·트러블슈팅</a>
         <a href="/about/">소개</a>
         <a href="/contact/">문의</a>
       </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" id="search-toggle" aria-label="검색 열기" aria-expanded="false" aria-controls="search-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.6 4.6"/></svg></button>
+        <button class="icon-btn menu-toggle" type="button" id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+      </div>
     </div>
+    <div class="search-panel" id="search-panel" hidden>
+      <form class="wrap search-form" action="/" method="get" role="search">
+        <label class="sr-only" for="global-search">사이트 검색</label>
+        <input id="global-search" name="q" type="search" placeholder="찾는 노트를 검색하세요. 예: 연말정산, 최저임금, ThinkPad" autocomplete="off">
+        <button type="submit" class="btn small">검색</button>
+      </form>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden>
+      <div class="wrap">
+      <a href="/">홈</a>
+      <a href="/#cat-tax">절세·금융</a>
+      <a href="/#cat-gov">정부지원</a>
+      <a href="/#cat-it">IT·트러블슈팅</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      </div>
+    </nav>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   </header>
 
-  <main id="main" class="wrap">
+  <main id="main" class="post-wrap">
     <nav class="breadcrumb" aria-label="현재 위치">
       <ol>
         <li><a href="/">홈</a></li>
         <li><a href="/#cat-it">IT·트러블슈팅</a></li>
-        <li aria-current="page">ThinkPad 노트북 전원 켜도 검은 화면 해결 순서</li>
+        <li aria-current="page">ThinkPad 노트북 전원 켜도 검은 화면</li>
       </ol>
     </nav>
 
     <div class="post-layout">
       <article class="post">
-      <header class="article-header">
-        <figure class="article-cover">
-          <svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ThinkPad 검은 화면 해결 일러스트">
-  <defs>
-    <linearGradient id="cvItBg-main" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1220"/><stop offset=".6" stop-color="#1e293b"/><stop offset="1" stop-color="#0f766e"/>
-    </linearGradient>
-  </defs>
-  <rect width="480" height="260" fill="url(#cvItBg-main)"/>
-  <circle cx="414" cy="40" r="84" fill="#38bdf8" opacity=".12"/>
-  <circle cx="34" cy="232" r="62" fill="#2dd4bf" opacity=".12"/>
-  <rect x="112" y="46" width="256" height="156" rx="14" fill="#0f172a" stroke="#334155" stroke-width="3"/>
-  <rect x="126" y="60" width="228" height="128" rx="6" fill="#020617"/>
-  <circle cx="178" cy="122" r="22" fill="none" stroke="#2dd4bf" stroke-width="5"/>
-  <path d="M178 108v14" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round"/>
-  <rect x="214" y="96" width="108" height="9" rx="4.5" fill="#334155"/>
-  <rect x="214" y="116" width="78" height="9" rx="4.5" fill="#1e293b"/>
-  <rect x="214" y="136" width="94" height="9" rx="4.5" fill="#1e293b"/>
-  <rect x="136" y="166" width="60" height="8" rx="4" fill="#0ea371"/>
-  <rect x="72" y="202" width="336" height="16" rx="8" fill="#334155"/>
-  <rect x="196" y="202" width="88" height="6" rx="3" fill="#64748b"/>
-  <rect x="120" y="58" width="16" height="8" rx="2" fill="#f87171"/>
-  <rect x="338" y="24" width="120" height="30" rx="15" fill="#0ea371"/>
-  <text x="398" y="44" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="13" font-weight="800" fill="#ffffff">ThinkPad FIX</text>
-</svg>
-        </figure>
-        <span class="badge it">IT·트러블슈팅</span>
-        <h1>ThinkPad 노트북 전원 켜도 검은 화면(전원·CapsLock·F1 불빛) 해결 순서</h1>
-        <div class="article-meta">
-          <span>발행 <strong><time datetime="2026-12-30">2026.12.30</time></strong></span>
-          <span>수정 <strong><time datetime="2026-12-30">2026.12.30</time></strong></span>
-          <span>확인 기준일 <strong>2026.12.30</strong></span>
-          <span>읽는 시간 <strong>약 8분</strong></span>
-        </div>
-      </header>
+        <header class="article-header">
+          <div class="article-topline">
+            <span class="badge it">IT·트러블슈팅</span>
+            <span class="read">약 8분 읽기</span>
+          </div>
+          <h1>ThinkPad 노트북 전원 켜도 검은 화면(전원·CapsLock·F1 불빛) 해결 순서</h1>
+          <p class="article-dek">ThinkPad 노트북 전원은 켜지고 CapsLock·F1 불빛이 보이는데 화면만 검을 때, Lenovo 공식 안내 기준으로 방전 확인, 전원 방전(하드 리셋), 긴급 리셋 홀, 그래픽 드라이버 재시작, 외부 모니터와 LCD 자가진단, 서비스 인계 기준까지 순서대로 정리했습니다.</p>
+          <div class="article-meta">
+            <div class="meta-items">
+              <span class="meta-item"><span class="k">발행</span><strong><time datetime="2026-12-30">2026.12.30</time></strong></span>
+              <span class="meta-item"><span class="k">수정</span><strong><time datetime="2026-12-30">2026.12.30</time></strong></span>
+              <span class="meta-item"><span class="k">확인 기준일</span><strong>2026.12.30</strong></span>
+              <span class="meta-item"><span class="k">읽는 시간</span><strong>약 8분</strong></span>
+            </div>
+            <button class="copy-link" type="button" data-copy-url="https://whyyoujinx1011-max.github.io/posts/thinkpad-black-screen-fix/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></svg><span data-copy-label>링크 복사</span></button>
+          </div>
+        </header>
 
-      <nav class="toc toc-mobile" aria-label="이 글의 목차(모바일)">
-          <strong>이 글의 목차</strong>
+        <figure class="article-cover"><svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ThinkPad 검은 화면 해결 순서 커버" font-family="Pretendard Variable, Pretendard, 'Apple SD Gothic Neo', sans-serif"><defs><pattern id="it-w" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#A594FF" stroke-opacity="0.06" stroke-width="1"/></pattern></defs><rect width="1200" height="560" fill="#0D0F1A"/><rect width="1200" height="560" fill="url(#it-w)"/><circle cx="72" cy="53" r="5.5" fill="#A594FF"/><text x="87" y="58" font-size="14" font-weight="800" letter-spacing="2.4" fill="#A594FF">CHECKNOTE</text><text x="200" y="58" font-size="14" font-weight="600" fill="#98A1B3">/ IT·트러블슈팅</text><text x="1136" y="58" text-anchor="end" font-size="14" font-weight="600" fill="#98A1B3">THINKPAD · BLACK SCREEN</text><text x="64" y="176" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#98A1B3">전원은 켜지는데</text><text x="60" y="288" font-size="94" font-weight="900" letter-spacing="-4" fill="#ffffff">화면이 검다면</text><text x="64" y="344" font-size="24" font-weight="500" letter-spacing="-0.5" fill="#C9D0DC">1단계부터 8단계까지, 순서대로 확인</text><rect x="64" y="418" width="94" height="46" rx="12" fill="#151823" stroke="#2B2E45"/><text x="111" y="447" text-anchor="middle" font-size="15.5" font-weight="600" fill="#E3E6F2">01 전원</text><rect x="168" y="418" width="132" height="46" rx="12" fill="#151823" stroke="#2B2E45"/><text x="234" y="447" text-anchor="middle" font-size="15.5" font-weight="600" fill="#E3E6F2">02 하드 리셋</text><rect x="310" y="418" width="118" height="46" rx="12" fill="#151823" stroke="#2B2E45"/><text x="369" y="447" text-anchor="middle" font-size="15.5" font-weight="600" fill="#E3E6F2">03 리셋 홀</text><rect x="438" y="418" width="164" height="46" rx="12" fill="#151823" stroke="#2B2E45"/><text x="520" y="447" text-anchor="middle" font-size="15.5" font-weight="600" fill="#E3E6F2">04 그래픽 재시작</text><rect x="612" y="418" width="176" height="46" rx="12" fill="#151823" stroke="#2B2E45"/><text x="700" y="447" text-anchor="middle" font-size="15.5" font-weight="600" fill="#E3E6F2">05 LCD 자가진단</text><rect x="830" y="118" width="300" height="198" rx="21" fill="#05060B" stroke="#2B2E45" stroke-width="2"/><circle cx="860" cy="142" r="7" fill="#A594FF"/><text x="980" y="233" text-anchor="middle" font-size="17" font-weight="600" letter-spacing="3" fill="#3E435C">NO SIGNAL</text><rect x="797" y="320" width="366" height="14" rx="7" fill="#1A1D2C"/><text x="1136" y="524" text-anchor="end" font-size="15" font-weight="600" fill="#7C8199">Lenovo 공식 FAQ 기준</text></svg></figure>
+
+        <details class="toc-mobile">
+          <summary><span>이 글의 목차</span><em>11개 섹션</em></summary>
           <ol>
             <li><a href="#sec-1">먼저 증상부터 구분: 불빛이 말해주는 것</a></li>
             <li><a href="#sec-2">1단계: 전원·배터리·어댑터 확인</a></li>
@@ -177,11 +186,11 @@
             <li><a href="#sec-10">자주 묻는 질문(FAQ)</a></li>
             <li><a href="#sec-11">확인 기준일과 공식 출처</a></li>
           </ol>
-        </nav>
+        </details>
 
-      <div class="article-body">
-        <div class="summary-box">
-          <strong class="title">✓ 3줄 핵심 요약</strong>
+        <div class="article-body">
+                <div class="summary-box">
+          <div class="summary-head"><span class="summary-kicker">30-SECOND SUMMARY</span><strong class="title">핵심만 30초 요약</strong></div>
           <ul>
             <li><strong>증상</strong>: 전원 버튼에 불이 들어오고 CapsLock·F1(FnLock) 불빛이 켜지는데 화면은 검은 상태 — 전원은 들어오지만 화면 출력이 안 되는 경우가 대부분입니다.</li>
             <li><strong>순서</strong>: ① 어댑터·배터리 확인 → ② 전원 버튼 30초 길게 눌러 방전(하드 리셋) → ③ 긴급 리셋 홀(종이클립) → ④ 외부 모니터 확인 → ⑤ <strong>Win+Ctrl+Shift+B</strong> 그래픽 드라이버 재시작 → ⑥ BIOS(<strong>F1</strong>)·LCD 자가진단 → ⑦ 서비스 인계.</li>
@@ -191,7 +200,15 @@
 
         <p>ThinkPad(씽크패드) 노트북이 전원은 켜지는데 화면이 검게만 나오면, 노트북을 완전히 망가진 것으로 보기 전에 <strong>전원·화면 출력·패널</strong> 중 어디가 문제인지 구분하는 것이 먼저입니다. 이 글은 Lenovo의 ThinkPad 사용자 설명서 FAQ와 안내 문서를 기준으로, 집에서 직접 해볼 수 있는 순서를 단계별로 정리했습니다. 위험한 분해나 메인보드 조작은 다루지 않습니다.</p>
 
-        <!-- Google AdSense 광고 슬롯 자리: 승인 후 광고 단위 코드를 여기에 넣으세요. -->
+        <section class="stat-grid" aria-label="핵심 숫자">
+          <div class="stat-card"><div class="stat-value">30초</div><div class="stat-label">전원 버튼 길게 눌러 방전</div><div class="stat-note">모든 전원·케이블 분리 후 하드 리셋</div></div>
+          <div class="stat-card"><div class="stat-value">Win+Ctrl+Shift+B</div><div class="stat-label">그래픽 드라이버 재시작</div><div class="stat-note">화면이 잠깐 깜빡이며 다시 시작</div></div>
+          <div class="stat-card"><div class="stat-value">F1 · 5색</div><div class="stat-label">BIOS 확인 · LCD 자가진단</div><div class="stat-note">5가지 단색이 나오면 LCD는 정상</div></div>
+        </section>
+
+        <!-- AdSense Slot: article-top · 본문 도입부·핵심 숫자 카드 아래. 애드센스 승인 후 이 주석 자리에 광고 단위 코드를 넣습니다. 승인 전에는 아무것도 렌더링하지 않습니다. -->
+
+        
 
         <h2 id="sec-1">1. 먼저 증상부터 구분: 불빛이 말해주는 것</h2>
         <p>ThinkPad의 불빛은 상태를 판단하는 좋은 단서입니다.</p>
@@ -249,6 +266,8 @@
           </table>
         </div>
         <p>부팅이 된 상태라면 <strong>Windows 키 + P</strong>로 출력 모드를 바꿔 보기도 합니다. 다만 화면이 완전히 검은 상태에서는 효과가 제한적일 수 있습니다.</p>
+
+        <!-- AdSense Slot: article-mid · 본문 중간(스크롤 몰입 구간). 승인 후 광고 단위 코드를 넣습니다. -->
 
         <h2 id="sec-6">6. 5단계: 그래픽 드라이버 재시작(Win+Ctrl+Shift+B)</h2>
         <p>절전·최대 절전에서 돌아오거나 부팅 직후 화면만 검게 남는 경우, 그래픽 드라이버만 다시 시작해 보는 것이 빠릅니다. Lenovo의 "Black screen" FAQ도 이 단축키를 먼저 안내합니다.</p>
@@ -349,6 +368,8 @@
           </details>
         </div>
 
+        <!-- AdSense Slot: article-bottom · FAQ·공식 출처 앞 본문 하단. 승인 후 광고 단위 코드를 넣습니다. -->
+
         <div class="sources" id="sec-11">
           <h2>확인 기준일과 공식 출처</h2>
           <p style="margin:0 0 10px;font-size:14px;color:var(--muted);">확인 기준일: 2026년 12월 30일. 아래 Lenovo 공식 문서를 확인해 작성했습니다.</p>
@@ -372,13 +393,15 @@
         </div>
 
         <p class="disclaimer">이 글은 일반적인 정보 제공을 목적으로 하며, 모델과 BIOS 버전에 따라 메뉴·키 조합·절차가 다를 수 있습니다. 작업 전 사용자 설명서를 확인하고, 보증 기간 중에는 임의 분해를 피하세요. 데이터 손실 위험이 있는 작업은 백업 후 진행하세요.</p>
-      </div>
+      
+        </div>
       </article>
 
       <aside class="post-aside" aria-label="이 글의 목차">
-        <nav class="toc" aria-label="이 글의 목차">
-          <strong>이 글의 목차</strong>
-          <ol>
+        <div class="aside-inner">
+          <nav class="toc" aria-label="이 글의 목차">
+            <strong>이 글의 목차</strong>
+            <ol>
             <li><a href="#sec-1">먼저 증상부터 구분: 불빛이 말해주는 것</a></li>
             <li><a href="#sec-2">1단계: 전원·배터리·어댑터 확인</a></li>
             <li><a href="#sec-3">2단계: 전원 완전 방전(하드 리셋)</a></li>
@@ -391,7 +414,12 @@
             <li><a href="#sec-10">자주 묻는 질문(FAQ)</a></li>
             <li><a href="#sec-11">확인 기준일과 공식 출처</a></li>
           </ol>
-        </nav>
+          </nav>
+          <div class="aside-card">
+            <span class="kicker">CheckNote</span>
+            <p>공식 자료를 직접 대조하고, 바뀐 내용은 수정 이력으로 남깁니다. 확인 기준일을 보고 판단하세요.</p>
+          </div>
+        </div>
       </aside>
     </div>
 
@@ -404,89 +432,34 @@
       </nav>
 
       <section class="related" aria-label="관련 글">
-        <h2>함께 보면 좋은 글</h2>
+        <div class="related-head">
+          <span class="kicker">Read Next</span>
+          <h2>함께 보면 좋은 글</h2>
+        </div>
         <div class="post-grid">
-        <a class="card" href="/posts/2026-year-end-tax-card-deduction/">
-          <div class="card-cover">
-            <svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="신용카드·체크카드 소득공제 일러스트">
-  <defs>
-    <linearGradient id="cvTaxBg-rel-thin" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#132a6b"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#38bdf8"/>
-    </linearGradient>
-    <linearGradient id="cvTaxCard-rel-thin" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6f0ff"/>
-    </linearGradient>
-  </defs>
-  <rect width="480" height="260" fill="url(#cvTaxBg-rel-thin)"/>
-  <circle cx="430" cy="30" r="90" fill="#fff" opacity=".08"/>
-  <circle cx="20" cy="250" r="70" fill="#fff" opacity=".07"/>
-  <rect x="250" y="26" width="204" height="32" rx="16" fill="#0b1220" opacity=".55"/>
-  <text x="352" y="47" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">전통시장·대중교통 40%</text>
-  <g transform="rotate(-6 150 130)">
-    <rect x="48" y="66" width="196" height="124" rx="16" fill="url(#cvTaxCard-rel-thin)"/>
-    <rect x="48" y="66" width="196" height="30" rx="16" fill="#1d4ed8"/>
-    <rect x="48" y="80" width="196" height="16" fill="#1d4ed8"/>
-    <rect x="66" y="112" width="60" height="10" rx="5" fill="#93c5fd"/>
-    <rect x="66" y="132" width="112" height="10" rx="5" fill="#dbeafe"/>
-    <rect x="66" y="152" width="84" height="10" rx="5" fill="#dbeafe"/>
-    <text x="228" y="178" text-anchor="end" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="26" font-weight="800" fill="#1d4ed8">15%</text>
-  </g>
-  <g transform="rotate(5 330 150)">
-    <rect x="236" y="96" width="196" height="124" rx="16" fill="#0ea371"/>
-    <rect x="236" y="96" width="196" height="30" rx="16" fill="#047857"/>
-    <rect x="236" y="110" width="196" height="16" fill="#047857"/>
-    <rect x="254" y="146" width="60" height="10" rx="5" fill="#a7f3d0"/>
-    <rect x="254" y="166" width="112" height="10" rx="5" fill="#d1fae5"/>
-    <text x="412" y="208" text-anchor="end" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="26" font-weight="800" fill="#ecfdf5">30%</text>
-  </g>
-  <g>
-    <circle cx="66" cy="222" r="20" fill="#fbbf24"/>
-    <path d="M58 222l6 6 11-12" fill="none" stroke="#132a6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-</svg>
-          </div>
-          <div class="card-body">
+        <a class="note-card" href="/posts/2026-year-end-tax-card-deduction/" data-category="tax" data-title="2026년 귀속 연말정산 신용카드·체크카드 소득공제 한도와 황금비율 총정리" data-keywords="연말정산 신용카드 소득공제 체크카드 소득공제 공제한도 공제율 자녀 한도 황금비율 문화체육 전통시장 대중교통">
+          <div class="note-cover"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026년 귀속 연말정산 신용카드·체크카드 소득공제 한도와 황금비율 커버" font-family="Pretendard Variable, Pretendard, 'Apple SD Gothic Neo', sans-serif"><defs><pattern id="tx-c" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/></pattern></defs><rect width="800" height="600" fill="#0E131F"/><rect width="800" height="600" fill="url(#tx-c)"/><circle cx="48" cy="47" r="5.5" fill="#7C93FF"/><text x="63" y="52" font-size="14" font-weight="800" letter-spacing="2.4" fill="#7C93FF">CHECKNOTE</text><text x="176" y="52" font-size="14" font-weight="600" fill="#98A1B3">/ 절세·금융</text><text x="752" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#98A1B3">2026 귀속</text><text x="42" y="292" font-size="176" font-weight="900" letter-spacing="-9" fill="#ffffff">25%</text><text x="48" y="358" font-size="28" font-weight="800" letter-spacing="-1" fill="#D5DBE6">총급여의 25% 문턱</text><text x="48" y="396" font-size="19" font-weight="500" fill="#98A1B3">넘는 금액부터 공제</text><rect x="48" y="462" width="356" height="54" rx="27" fill="#7C93FF" fill-opacity="0.16" stroke="#7C93FF" stroke-opacity="0.55"/><text x="72" y="496" font-size="20" font-weight="800" fill="#B9C6FF">자녀 2명 이상 최대 400만 원</text><rect x="432" y="150" width="320" height="300" rx="22" fill="#151C2C" stroke="#27324A"/><text x="458" y="190" font-size="14" font-weight="700" letter-spacing="1" fill="#98A1B3">공제율</text><text x="458" y="234" font-size="15.5" font-weight="600" fill="#E7EBF3">신용카드</text><text x="726" y="234" text-anchor="end" font-size="15.5" font-weight="800" fill="#E7EBF3">15%</text><rect x="458" y="245" width="268" height="15" rx="7.5" fill="#222C42"/><rect x="458" y="245" width="40" height="15" rx="7.5" fill="#7C93FF"/><text x="458" y="292" font-size="15.5" font-weight="600" fill="#E7EBF3">체크·현금영수증</text><text x="726" y="292" text-anchor="end" font-size="15.5" font-weight="800" fill="#E7EBF3">30%</text><rect x="458" y="303" width="268" height="15" rx="7.5" fill="#222C42"/><rect x="458" y="303" width="80" height="15" rx="7.5" fill="#B9C6FF"/><text x="458" y="350" font-size="15.5" font-weight="600" fill="#E7EBF3">전통시장·대중교통</text><text x="726" y="350" text-anchor="end" font-size="15.5" font-weight="800" fill="#E7EBF3">40%</text><rect x="458" y="361" width="268" height="15" rx="7.5" fill="#222C42"/><rect x="458" y="361" width="107" height="15" rx="7.5" fill="#FFD166"/><text x="752" y="562" text-anchor="end" font-size="14" font-weight="600" fill="#7C8598">2026.12.30 기준 확인</text></svg></div>
+          <div class="note-body">
             <span class="badge tax">절세·금융</span>
             <h3>2026년 귀속 연말정산 신용카드·체크카드 소득공제 한도와 황금비율 총정리</h3>
-            <p>2026년부터 자녀 수에 따라 기본한도가 최대 400만 원으로 늘어납니다. 공제율·총급여별 한도·추가공제와 25% 문턱 황금비율을 계산 예시로 확인하세요.</p>
-            <span class="meta"><time datetime="2026-12-30">2026.12.30</time><span>·</span><span>약 9분</span><span class="more">읽기 →</span></span>
+            <p>2026년부터 자녀 수에 따라 기본한도가 최대 400만 원으로 늘어납니다. 공제율·총급여별 한도·추가공제와 25% 문턱을 넘는 황금비율을 계산 예시로 확인하세요.</p>
+            <div class="note-meta"><time datetime="2026-12-30">2026.12.30</time><span>·</span><span>약 9분</span><span class="more">읽기 →</span></div>
           </div>
         </a>
-        <a class="card" href="/posts/2027-minimum-wage-salary-table/">
-          <div class="card-cover">
-            <svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2027년 최저임금 10,700원 일러스트">
-  <defs>
-    <linearGradient id="cvGovBg-rel-thin" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c2d12"/><stop offset=".5" stop-color="#ea580c"/><stop offset="1" stop-color="#fbbf24"/>
-    </linearGradient>
-  </defs>
-  <rect width="480" height="260" fill="url(#cvGovBg-rel-thin)"/>
-  <circle cx="58" cy="34" r="76" fill="#fff" opacity=".09"/>
-  <circle cx="444" cy="236" r="96" fill="#fff" opacity=".08"/>
-  <rect x="40" y="58" width="112" height="126" rx="15" fill="#fff" opacity=".95"/>
-  <rect x="40" y="58" width="112" height="34" rx="15" fill="#7c2d12"/>
-  <rect x="40" y="76" width="112" height="16" fill="#7c2d12"/>
-  <text x="96" y="122" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="19" font-weight="800" fill="#7c2d12">2027</text>
-  <text x="96" y="148" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="14" font-weight="800" fill="#ea580c">최저임금</text>
-  <text x="96" y="168" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="11.5" font-weight="700" fill="#9a3412">1.1 ~ 12.31</text>
-  <text x="176" y="148" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="66" font-weight="900" fill="#ffffff" letter-spacing="-1.5">10,700</text>
-  <text x="458" y="148" text-anchor="end" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="22" font-weight="800" fill="#fff">원</text>
-  <rect x="176" y="174" width="252" height="34" rx="17" fill="#fff" opacity=".95"/>
-  <text x="302" y="196" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" font-size="13.5" font-weight="800" fill="#9a3412">월 환산 2,236,300원 · 209시간</text>
-</svg>
-          </div>
-          <div class="card-body">
+        <a class="note-card" href="/posts/2027-minimum-wage-salary-table/" data-category="gov" data-title="2027년 최저임금 확정 시급·일급·월급·주휴수당 계산표" data-keywords="2027 최저임금 최저임금 10700원 주휴수당 월 환산액 2236300 209시간 4대보험 국민연금 10% 고용보험 2.0%">
+          <div class="note-cover"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2027년 최저임금 시간급 10,700원 커버" font-family="Pretendard Variable, Pretendard, 'Apple SD Gothic Neo', sans-serif"><defs><pattern id="gv-c" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/></pattern></defs><rect width="800" height="600" fill="#15120E"/><rect width="800" height="600" fill="url(#gv-c)"/><circle cx="48" cy="47" r="5.5" fill="#FF9A4D"/><text x="63" y="52" font-size="14" font-weight="800" letter-spacing="2.4" fill="#FF9A4D">CHECKNOTE</text><text x="176" y="52" font-size="14" font-weight="600" fill="#98A1B3">/ 정부지원</text><text x="752" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#98A1B3">2027</text><text x="42" y="276" font-size="150" font-weight="900" letter-spacing="-6" fill="#ffffff">10,700</text><text x="516" y="276" font-size="42" font-weight="800" fill="#FF9A4D">원</text><text x="48" y="336" font-size="24" font-weight="800" letter-spacing="-1" fill="#EDE6DA">2027년 최저임금 시간급</text><rect x="48" y="372" width="452" height="54" rx="27" fill="#FF9A4D"/><text x="72" y="407" font-size="19" font-weight="800" fill="#15120E">월 환산 2,236,300원 · 209시간</text><text x="48" y="500" font-size="58" font-weight="900" letter-spacing="-2" fill="#FF9A4D">+3.7%</text><text x="48" y="536" font-size="18" font-weight="600" fill="#B8AE9E">2026년 10,320원 → 2027년 10,700원</text><text x="752" y="568" text-anchor="end" font-size="13" font-weight="600" fill="#8C8375">고시 제2026-60호</text></svg></div>
+          <div class="note-body">
             <span class="badge gov">정부지원</span>
             <h3>2027년 최저임금 확정 시급·일급·월급·주휴수당 계산표</h3>
-            <p>고용노동부 고시 제2026-60호로 확정된 2027년 최저임금 시급 10,700원. 일급·주급·월급, 주휴수당, 주 소정근로시간별 파트타임 월급과 2027년 4대보험 참고표까지 정리했습니다.</p>
-            <span class="meta"><time datetime="2026-12-30">2026.12.30</time><span>·</span><span>약 8분</span><span class="more">읽기 →</span></span>
+            <p>고용노동부 고시 제2026-60호로 확정된 2027년 최저임금 시급 10,700원. 일급·주급·월급, 주휴수당, 주 소정근로시간별 파트타임 월급과 2027년 4대보험 참고표까지 한 번에 정리했습니다.</p>
+            <div class="note-meta"><time datetime="2026-12-30">2026.12.30</time><span>·</span><span>약 8분</span><span class="more">읽기 →</span></div>
           </div>
         </a>
         </div>
       </section>
 
       <div class="author-card">
-        <span class="avatar" aria-hidden="true">황</span>
+        <span class="monogram" aria-hidden="true">황</span>
         <div>
           <h3>체크노트 편집자 · 황재민</h3>
           <p>공식 자료를 직접 대조해 정리하고, 규정이 바뀌면 수정 이력을 남깁니다. 글에 대한 문의·정정 요청은 <a href="/contact/">문의 페이지</a>로 받습니다.</p>
@@ -494,41 +467,43 @@
         <a class="btn ghost small" href="/about/">소개 보기 →</a>
       </div>
     </div>
+    <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="brand" href="/">
-            <span class="logo-mark" aria-hidden="true">✓</span>
-            <span class="brand-text">
-              <span class="brand-name">체크노트 <em>CheckNote</em></span>
-              <span class="brand-tagline">생활·IT·절세, 직접 검증해 정리하는 실전 노트</span>
-            </span>
+          <a class="brand brand-light" href="/" aria-label="체크노트 홈">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="brand-word">체크노트</span>
+            <span class="brand-en">CheckNote</span>
           </a>
-          <p>생활·IT·절세·정부지원 정보를 공식 자료 기준으로 정리하는 1인 운영 블로그입니다. 이 사이트는 일반 정보 제공 목적이며, 세무·법률 자문이 아닙니다.</p>
+          <p class="footer-statement">확인하고, 계산하고,<br>체크하는 생활의 기준.</p>
+          <p class="footer-desc">생활·IT·절세·정부지원 정보를 공식 자료 기준으로 정리하는 1인 운영 블로그입니다. 이 사이트는 일반 정보 제공 목적이며, 세무·법률 자문이 아닙니다.</p>
         </div>
         <div class="footer-col">
-          <h4>메뉴</h4>
+          <h4>탐색</h4>
           <ul>
-            <li><a href="/">홈</a></li>
-            <li><a href="/#posts">글 목록</a></li>
-            <li><a href="/about/">블로그 소개</a></li>
-            <li><a href="/contact/">문의·정정 요청</a></li>
+            <li><a href="/#featured">추천 노트</a></li>
+            <li><a href="/#posts">전체 노트</a></li>
+            <li><a href="/#cat-tax">절세·금융</a></li>
+            <li><a href="/#cat-gov">정부지원</a></li>
+            <li><a href="/#cat-it">IT·트러블슈팅</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>정책</h4>
+          <h4>체크노트</h4>
           <ul>
+            <li><a href="/about/">블로그 소개</a></li>
+            <li><a href="/contact/">문의·정정 요청</a></li>
             <li><a href="/privacy/">개인정보처리방침</a></li>
             <li><a href="/sitemap.xml">사이트맵</a></li>
-            <li><a href="mailto:whyyoujinx1011@gmail.com">whyyoujinx1011@gmail.com</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>편집</h4>
-          <ul>
+          <ul class="footer-plain">
             <li>편집자 · 황재민</li>
             <li>공식 자료 대조 검증</li>
             <li>확인 기준일·수정 이력 관리</li>
@@ -541,5 +516,7 @@
       </div>
     </div>
   </footer>
+
+  <script src="/assets/js/main.js?v=3" defer></script>
 </body>
 </html>
