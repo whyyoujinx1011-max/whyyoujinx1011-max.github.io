@@ -215,7 +215,7 @@
 
   /* ---------- 5. 글 상세: 목차 스크롤 스파이 ---------- */
   var tocLinks = Array.prototype.slice.call(doc.querySelectorAll('.toc a[href^="#"]'));
-  var headings = Array.prototype.slice.call(doc.querySelectorAll(".article-body h2[id]"));
+  var headings = Array.prototype.slice.call(doc.querySelectorAll(".article-body h2[id], .article-body .sources[id]"));
 
   if (tocLinks.length && headings.length) {
     function setActive(id) {
