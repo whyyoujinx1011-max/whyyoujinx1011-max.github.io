@@ -963,6 +963,10 @@ a:hover {
   box-shadow: var(--shadow-sm);
 }
 
+.toc-mobile {
+  display: none;
+}
+
 .toc strong {
   display: flex;
   align-items: center;
@@ -1858,8 +1862,11 @@ a:hover {
     gap: 22px;
   }
   .post-aside {
-    position: static;
-    order: -1;
+    display: none;
+  }
+  .toc-mobile {
+    display: block;
+    margin: 0 0 22px;
   }
   .toc ol {
     columns: 2;
