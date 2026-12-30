@@ -2169,7 +2169,7 @@ a:hover {
   display: none;
 }
 
-.steps > li > strong:first-child {
+.steps > li > strong.step-title {
   display: block;
   margin-bottom: 3px;
   font-size: 16.5px;
