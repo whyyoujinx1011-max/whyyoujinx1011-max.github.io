@@ -1,0 +1,57 @@
+{
+  "site": {
+    "name": "체크노트",
+    "name_en": "CheckNote",
+    "url": "https://whyyoujinx1011-max.github.io",
+    "description": "공식 자료를 확인해 표와 체크리스트로 정리하는 생활·IT·절세·정부지원 정보 블로그",
+    "email": "whyyoujinx1011@gmail.com",
+    "adsense_pub_id": null
+  },
+  "categories": [
+    { "slug": "tax", "name": "절세·금융" },
+    { "slug": "gov", "name": "정부지원" },
+    { "slug": "it", "name": "IT·트러블슈팅" }
+  ],
+  "updated": "2026-12-30",
+  "posts": [
+    {
+      "slug": "2026-year-end-tax-card-deduction",
+      "title": "2026년 귀속 연말정산 신용카드·체크카드 소득공제 한도와 황금비율 총정리",
+      "description": "2026년부터 자녀 수에 따라 기본한도가 최대 400만 원으로 늘어납니다. 공제율·총급여별 한도·추가공제와 25% 문턱을 넘는 황금비율을 계산 예시로 확인하세요.",
+      "category": "tax",
+      "category_name": "절세·금융",
+      "url": "https://whyyoujinx1011-max.github.io/posts/2026-year-end-tax-card-deduction/",
+      "published": "2026-12-30",
+      "modified": "2026-12-30",
+      "verified": "2026-12-30",
+      "reading_minutes": 9,
+      "keywords": ["연말정산", "신용카드 소득공제", "체크카드 소득공제", "공제한도", "공제율", "자녀 한도", "황금비율", "문화체육", "전통시장", "대중교통"]
+    },
+    {
+      "slug": "2027-minimum-wage-salary-table",
+      "title": "2027년 최저임금 확정 시급·일급·월급·주휴수당 계산표",
+      "description": "고용노동부 고시 제2026-60호로 확정된 2027년 최저임금 시급 10,700원. 일급·주급·월급, 주휴수당, 주 소정근로시간별 파트타임 월급과 2027년 4대보험 참고표까지 정리했습니다.",
+      "category": "gov",
+      "category_name": "정부지원",
+      "url": "https://whyyoujinx1011-max.github.io/posts/2027-minimum-wage-salary-table/",
+      "published": "2026-12-30",
+      "modified": "2026-12-30",
+      "verified": "2026-12-30",
+      "reading_minutes": 8,
+      "keywords": ["2027 최저임금", "최저임금 10700원", "주휴수당", "월 환산액", "2236300", "209시간", "4대보험", "국민연금 10%", "고용보험 2.0%"]
+    },
+    {
+      "slug": "thinkpad-black-screen-fix",
+      "title": "ThinkPad 노트북 전원 켜도 검은 화면(전원·CapsLock·F1 불빛) 해결 순서",
+      "description": "전원·CapsLock·F1(FnLock) 불빛이 켜졌는데 화면만 검게 나오는 ThinkPad. 방전 확인부터 긴급 리셋 홀, 그래픽 드라이버 재시작, LCD 자가진단, 서비스 인계 기준까지 순서대로 정리했습니다.",
+      "category": "it",
+      "category_name": "IT·트러블슈팅",
+      "url": "https://whyyoujinx1011-max.github.io/posts/thinkpad-black-screen-fix/",
+      "published": "2026-12-30",
+      "modified": "2026-12-30",
+      "verified": "2026-12-30",
+      "reading_minutes": 8,
+      "keywords": ["ThinkPad", "씽크패드", "검은 화면", "긴급 리셋 홀", "emergency reset hole", "그래픽 드라이버", "Win+Ctrl+Shift+B", "LCD 자가진단", "BIOS F1"]
+    }
+  ]
+}

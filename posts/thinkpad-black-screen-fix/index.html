@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThinkPad 노트북 전원 켜도 검은 화면(전원·CapsLock·F1 불빛) 해결 순서 — 체크노트</title>
+  <meta name="description" content="ThinkPad 노트북 전원은 켜지고 CapsLock·F1 불빛이 보이는데 화면만 검을 때, Lenovo 공식 안내 기준으로 방전 확인, 전원 방전(하드 리셋), 긴급 리셋 홀, 그래픽 드라이버 재시작, 외부 모니터와 LCD 자가진단, 서비스 인계 기준까지 순서대로 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://whyyoujinx1011-max.github.io/posts/thinkpad-black-screen-fix/">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="체크노트">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="ThinkPad 노트북 전원 켜도 검은 화면(전원·CapsLock·F1 불빛) 해결 순서">
+  <meta property="og:description" content="전원·CapsLock·F1(FnLock) 불빛이 켜졌는데 화면이 검은 ThinkPad. 방전 확인부터 긴급 리셋 홀, 그래픽 드라이버 재시작, LCD 자가진단, 서비스 인계 기준까지.">
+  <meta property="og:url" content="https://whyyoujinx1011-max.github.io/posts/thinkpad-black-screen-fix/">
+  <meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+  <meta property="article:section" content="IT·트러블슈팅">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ThinkPad 노트북 전원 켜도 검은 화면(전원·CapsLock·F1 불빛) 해결 순서">
+  <meta name="twitter:description" content="긴급 리셋 홀, 그래픽 드라이버 재시작, LCD 자가진단, 서비스 인계 기준까지 단계별 정리.">
+
+  <!-- Google AdSense placeholder: 애드센스 승인 후 아래 주석을 해제하고 ca-pub-XXXXXXXXXXXXXXXX 를 실제 게시자 ID로 교체하세요.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ThinkPad 노트북 전원 켜도 검은 화면(전원·CapsLock·F1 불빛) 해결 순서",
+    "description": "ThinkPad 전원은 켜지는데 화면이 검을 때 Lenovo 공식 안내 기준으로 단계별 해결 순서와 서비스 인계 기준을 정리한 글.",
+    "inLanguage": "ko-KR",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://whyyoujinx1011-max.github.io/posts/thinkpad-black-screen-fix/"
+    },
+    "author": { "@type": "Organization", "name": "체크노트" },
+    "publisher": { "@type": "Organization", "name": "체크노트" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://whyyoujinx1011-max.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "IT·트러블슈팅", "item": "https://whyyoujinx1011-max.github.io/#posts" },
+      { "@type": "ListItem", "position": 3, "name": "ThinkPad 노트북 전원 켜도 검은 화면(전원·CapsLock·F1 불빛) 해결 순서" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "전원은 켜지는데 화면만 검은색입니다. 가장 먼저 무엇을 해야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "AC 어댑터와 케이블을 확인한 뒤, 모든 케이블을 분리하고 전원 버튼을 약 30초간 길게 눌러 잔류 전력을 방전하세요. 이후 충전기를 연결하고 다시 켜 봅니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "ThinkPad의 CapsLock이나 F1 불빛이 켜지는 것은 무슨 뜻인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "F1 불빛은 FnLock(Fn+Esc로 전환) 상태, CapsLock 불빛은 Caps Lock 상태를 나타냅니다. 불빛이 켜진다면 키보드와 임베디드 컨트롤러에 전원이 들어와 있다는 뜻으로, 전원은 들어오지만 화면 출력이 되지 않는 상태일 가능성이 큽니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "긴급 리셋 홀은 어디에 있고 어떻게 사용하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "일부 ThinkPad 모델의 바닥면이나 측면에 있습니다. AC 전원을 분리한 뒤 펴진 종이클립을 홀에 넣어 전원 공급을 일시 차단하고, AC 전원을 연결한 뒤 전원을 켭니다. 모델별 위치는 사용자 설명서의 Bottom view에서 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "그래픽 드라이버 재시작은 어떻게 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Windows에서 Windows 로고 키 + Ctrl + Shift + B를 누르면 그래픽 드라이버가 재시작됩니다. 화면이 잠시 깜빡일 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "LCD 자가진단은 어떻게 실행하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "AC 어댑터를 연결한 상태에서 전원 버튼을 약 7초 눌러 끈 뒤, Fn + 왼쪽 Ctrl + 전원 버튼을 동시에 누릅니다. 화면에 5가지 단색이 차례로 표시되면 LCD가 정상, 표시되지 않으면 LCD 고장입니다. 지원 여부는 모델에 따라 다릅니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="/" aria-label="체크노트 홈">
+        <span class="logo-mark" aria-hidden="true">✓</span>
+        <span>체크노트<small>CheckNote</small></span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/#posts">글 목록</a>
+        <a href="/about/">소개</a>
+        <a href="/contact/">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap-narrow">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="/">홈</a></li>
+        <li><a href="/#cat-it">IT·트러블슈팅</a></li>
+        <li aria-current="page">ThinkPad 노트북 전원 켜도 검은 화면 해결 순서</li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <span class="badge it">IT·트러블슈팅</span>
+        <h1>ThinkPad 노트북 전원 켜도 검은 화면(전원·CapsLock·F1 불빛) 해결 순서</h1>
+        <div class="article-meta">
+          <span>발행 <strong><time datetime="2026-12-30">2026.12.30</time></strong></span>
+          <span>수정 <strong><time datetime="2026-12-30">2026.12.30</time></strong></span>
+          <span>확인 기준일 <strong>2026.12.30</strong></span>
+          <span>읽는 시간 <strong>약 8분</strong></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="summary-box">
+          <strong class="title">✓ 3줄 핵심 요약</strong>
+          <ul>
+            <li><strong>증상</strong>: 전원 버튼에 불이 들어오고 CapsLock·F1(FnLock) 불빛이 켜지는데 화면은 검은 상태 — 전원은 들어오지만 화면 출력이 안 되는 경우가 대부분입니다.</li>
+            <li><strong>순서</strong>: ① 어댑터·배터리 확인 → ② 전원 버튼 30초 길게 눌러 방전(하드 리셋) → ③ 긴급 리셋 홀(종이클립) → ④ 외부 모니터 확인 → ⑤ <strong>Win+Ctrl+Shift+B</strong> 그래픽 드라이버 재시작 → ⑥ BIOS(<strong>F1</strong>)·LCD 자가진단 → ⑦ 서비스 인계.</li>
+            <li><strong>서비스 기준</strong>: BIOS 화면이나 LCD 자가진단 색상도 안 보이거나, 외부 모니터에도 신호가 없으면 패널·메인보드 등 하드웨어 점검이 필요합니다.</li>
+          </ul>
+        </div>
+
+        <nav class="toc" aria-label="목차">
+          <strong>목차</strong>
+          <ol>
+            <li><a href="#sec-1">먼저 증상부터 구분: 불빛이 말해주는 것</a></li>
+            <li><a href="#sec-2">1단계: 전원·배터리·어댑터 확인</a></li>
+            <li><a href="#sec-3">2단계: 전원 완전 방전(하드 리셋)</a></li>
+            <li><a href="#sec-4">3단계: 긴급 리셋 홀(emergency reset hole)</a></li>
+            <li><a href="#sec-5">4단계: 외부 모니터로 화면 출력 확인</a></li>
+            <li><a href="#sec-6">5단계: 그래픽 드라이버 재시작(Win+Ctrl+Shift+B)</a></li>
+            <li><a href="#sec-7">6단계: BIOS(F1) 화면과 LCD 자가진단</a></li>
+            <li><a href="#sec-8">7단계: Windows 복구 환경(WinRE)으로 들어가기</a></li>
+            <li><a href="#sec-9">8단계: 서비스 인계 기준과 데이터 백업</a></li>
+            <li><a href="#sec-10">자주 묻는 질문(FAQ)</a></li>
+            <li><a href="#sec-11">확인 기준일과 공식 출처</a></li>
+          </ol>
+        </nav>
+
+        <p>ThinkPad(씽크패드) 노트북이 전원은 켜지는데 화면이 검게만 나오면, 노트북을 완전히 망가진 것으로 보기 전에 <strong>전원·화면 출력·패널</strong> 중 어디가 문제인지 구분하는 것이 먼저입니다. 이 글은 Lenovo의 ThinkPad 사용자 설명서 FAQ와 안내 문서를 기준으로, 집에서 직접 해볼 수 있는 순서를 단계별로 정리했습니다. 위험한 분해나 메인보드 조작은 다루지 않습니다.</p>
+
+        <!-- Google AdSense 광고 슬롯 자리: 승인 후 광고 단위 코드를 여기에 넣으세요. -->
+
+        <h2 id="sec-1">1. 먼저 증상부터 구분: 불빛이 말해주는 것</h2>
+        <p>ThinkPad의 불빛은 상태를 판단하는 좋은 단서입니다.</p>
+        <ul>
+          <li><strong>전원 버튼 LED</strong>: 전원이 들어와 있는 상태. 켜져 있다면 전원 자체는 공급되고 있습니다.</li>
+          <li><strong>F1 키 LED</strong>: FnLock(펑션락) 상태 표시입니다. <strong>Fn + Esc</strong>로 켜고 끌 수 있습니다.</li>
+          <li><strong>CapsLock LED</strong>: Caps Lock 상태 표시입니다. 눌렀을 때 불빛이 켜지고 꺼진다면 키보드와 임베디드 컨트롤러가 반응하고 있다는 뜻입니다.</li>
+        </ul>
+        <p>즉, 전원·CapsLock·F1 불빛이 켜진다는 것은 <strong>전원은 들어오고 본체 일부가 살아 있는데 화면에 영상이 나오지 않는 상태</strong>라고 볼 수 있습니다. 원인은 크게 ① 배터리 방전·일시적 먹통, ② 그래픽 드라이버·절전 복귀 오류, ③ 내장 패널·백라이트·패널 케이블 문제, ④ 메인보드·램 등 하드웨어 문제로 나뉩니다.</p>
+        <div class="callout tip">
+          <strong>✓ 스마트폰 플래시로 화면을 비춰보세요</strong>
+          <p>어두운 방에서 휴대폰 플래시를 화면에 비췄을 때 희미하게 로고나 글자가 보인다면 본체는 정상이고 <strong>백라이트(또는 패널)</strong> 문제일 가능성이 큽니다. 아무것도 보이지 않으면 다음 단계로 넘어갑니다.</p>
+        </div>
+
+        <h2 id="sec-2">2. 1단계: 전원·배터리·어댑터 확인</h2>
+        <p>가장 흔한 원인은 배터리 완전 방전이나 어댑터 접촉 불량입니다. Lenovo 안내도 "전원이 안 들어올 때" 가장 먼저 충전 상태와 어댑터·코드·커넥터·콘센트를 확인하라고 권합니다.</p>
+        <ul class="checklist">
+          <li>정품 AC 어댑터(모델에 맞는 USB-C PD 또는 사각 어댑터)가 본체에 단단히 꽂혀 있는지 확인</li>
+          <li>어댑터·케이블을 다른 콘센트에 꽂아 충전 LED가 들어오는지 확인</li>
+          <li>배터리가 <strong>완전히 방전</strong>된 상태라면 30분 이상 충전한 뒤 전원 버튼 누르기</li>
+          <li>USB-C 충전 모델은 다른 PD 충전기로도 테스트(출력이 부족한 저전력 충전기는 피하기)</li>
+          <li>탈착식 배터리 모델은 배터리를 분리했다가 다시 장착</li>
+        </ul>
+
+        <h2 id="sec-3">3. 2단계: 전원 완전 방전(하드 리셋)</h2>
+        <p>전원은 들어오는데 화면이 안 나오는 '먹통' 상태라면, 잔류 전력을 완전히 빼는 하드 리셋을 먼저 시도합니다. Lenovo ThinkPad FAQ의 "no power" 절차에 따르면 아래 순서입니다.</p>
+        <ol class="steps">
+          <li><strong>모든 전원과 케이블 분리</strong>AC 어댑터, 도킹 스테이션, USB·HDMI 등 연결된 케이블을 모두 뺍니다.</li>
+          <li><strong>전원 버튼을 약 30초간 길게 누르기</strong>잔류 전력을 방전시켜 임베디드 컨트롤러를 초기화합니다.</li>
+          <li><strong>충전기 연결 후 전원 켜기</strong>AC 어댑터를 연결하고 전원 버튼을 눌러 부팅을 확인합니다.</li>
+        </ol>
+        <p>긴급 리셋 홀이 없는 내장 배터리 모델의 경우, Lenovo는 "모든 전원을 분리하고 전원 버튼을 약 7초간 길게 눌러 끈 뒤, AC 전원을 연결해 다시 시작"하는 방법도 안내합니다.</p>
+
+        <h2 id="sec-4">4. 3단계: 긴급 리셋 홀(emergency reset hole)</h2>
+        <p>일부 ThinkPad 모델은 바닥면 또는 측면에 <strong>긴급 리셋 홀(emergency reset hole)</strong>이 있습니다. 본체가 응답하지 않거나 전원 버튼으로 꺼지지 않을 때 전원 공급을 일시적으로 끊는 용도입니다.</p>
+        <ol class="steps">
+          <li><strong>AC 전원 분리</strong>충전기와 도킹을 모두 뺍니다.</li>
+          <li><strong>펴진 종이클립을 홀에 넣기</strong>비틀지 않은 종이클립 끝을 홀에 넣어 전원 공급을 일시 차단합니다.</li>
+          <li><strong>AC 전원 연결 후 전원 켜기</strong>충전기를 연결하고 평소처럼 전원 버튼을 눌러 부팅합니다.</li>
+        </ol>
+        <div class="callout warn">
+          <strong>⚠ 홀을 찾을 때 주의하세요</strong>
+          <p>모든 ThinkPad에 긴급 리셋 홀이 있는 것은 아닙니다. 모델별 위치는 해당 모델 사용자 설명서의 <strong>Bottom view(바닥면)</strong> 그림에서 확인하세요. 마이크 구멍, 배터리 잠금 표시, 통풍구와 혼동하지 말고, 바늘이나 드라이버처럼 뾰족하고 단단한 물건은 넣지 마세요.</p>
+        </div>
+
+        <h2 id="sec-5">5. 4단계: 외부 모니터로 화면 출력 확인</h2>
+        <p>HDMI 또는 USB-C(Thunderbolt) 케이블로 외부 모니터나 TV를 연결해 보세요. 이 단계에서 원인 범위가 크게 좁혀집니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>확인 결과</th><th>의미</th><th>다음 행동</th></tr></thead>
+            <tbody>
+              <tr><td>외부 모니터에 <strong>화면이 나온다</strong></td><td>본체·그래픽은 정상이고, 내장 패널·패널 케이블·백라이트가 의심됨</td><td>6단계 LCD 자가진단 → 서비스 점검</td></tr>
+              <tr><td>외부 모니터에도 <strong>신호가 없다</strong></td><td>본체(메인보드·램·그래픽) 또는 부팅 단계 문제 가능</td><td>5·6단계 진행 후 서비스 점검</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>부팅이 된 상태라면 <strong>Windows 키 + P</strong>로 출력 모드를 바꿔 보기도 합니다. 다만 화면이 완전히 검은 상태에서는 효과가 제한적일 수 있습니다.</p>
+
+        <h2 id="sec-6">6. 5단계: 그래픽 드라이버 재시작(Win+Ctrl+Shift+B)</h2>
+        <p>절전·최대 절전에서 돌아오거나 부팅 직후 화면만 검게 남는 경우, 그래픽 드라이버만 다시 시작해 보는 것이 빠릅니다. Lenovo의 "Black screen" FAQ도 이 단축키를 먼저 안내합니다.</p>
+        <ul>
+          <li><strong>Windows 키 + Ctrl + Shift + B</strong>를 동시에 누릅니다. 화면이 잠깐 깜빡이고, 모델에 따라 짧은 비프음이 날 수 있습니다.</li>
+          <li>화면이 돌아오면 Windows 업데이트를 확인하고, 장치 관리자에서 키보드·마우스(HID Keyboard Device 등) 드라이버를 업데이트합니다. Lenovo FAQ는 "이 장치를 사용하여 컴퓨터를 깨울 수 있음" 옵션을 켜는 것도 함께 안내합니다.</li>
+          <li>절전 복귀가 원인이라면 전원 버튼을 약 7초 눌러 완전히 끈 뒤, AC 전원을 연결해 다시 켜는 방법으로 복구되는 경우가 많습니다.</li>
+        </ul>
+
+        <h2 id="sec-7">7. 6단계: BIOS(F1) 화면과 LCD 자가진단</h2>
+        <h3>① UEFI BIOS 화면 확인</h3>
+        <p>노트북을 재시작하고 ThinkPad 로고가 보일 때 <strong>F1 키</strong>를 눌러 UEFI BIOS 메뉴에 들어가 봅니다.</p>
+        <ul>
+          <li>BIOS 화면이 <strong>보인다</strong> → 패널과 백라이트는 정상. 운영체제·드라이버·부팅 설정 문제일 가능성이 큽니다(7단계로).</li>
+          <li>BIOS 화면도 <strong>안 보인다</strong> → 패널·백라이트·메인보드 등 하드웨어 문제 쪽입니다(LCD 자가진단 → 서비스).</li>
+        </ul>
+        <h3>② LCD 자가진단(LCD Self-Test)</h3>
+        <p>지원 모델에서는 BIOS와 별도로 LCD 자체를 검사할 수 있습니다. Lenovo FAQ 기준 절차는 아래와 같습니다.</p>
+        <ol class="steps">
+          <li><strong>AC 어댑터를 연결</strong>하고 전원 버튼을 약 7초 눌러 노트북을 끕니다.</li>
+          <li><strong>Fn + 왼쪽 Ctrl + 전원 버튼</strong>을 동시에 누릅니다. (모델에 따라 조합이 다를 수 있으니 사용자 설명서 확인)</li>
+          <li>화면에 <strong>5가지 단색</strong>이 차례로 표시되는지 봅니다. 약 20초 후 자동 종료되며, 전원 버튼으로 바로 종료할 수도 있습니다.</li>
+        </ol>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>자가진단 결과</th><th>판단</th></tr></thead>
+            <tbody>
+              <tr><td>5가지 색이 순서대로 표시된다</td><td>LCD 자체는 정상 → 문제는 그래픽 출력·OS·케이블 쪽</td></tr>
+              <tr><td>색이 표시되지 않는다</td><td>LCD 고장 → Lenovo 서비스에 자가진단 결과와 함께 문의</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>③ 하드웨어 진단 메뉴</h3>
+        <p>부팅 중 <strong>Enter</strong> 키를 반복해 누르면 Startup Interrupt Menu가 나타납니다. 여기서 <strong>F10</strong>을 누르면 UEFI 진단 도구로 메모리·스토리지 등을 검사할 수 있습니다(모델·BIOS 버전에 따라 제공 메뉴가 다를 수 있음).</p>
+
+        <h2 id="sec-8">8. 7단계: Windows 복구 환경(WinRE)으로 들어가기</h2>
+        <p>BIOS는 보이는데 Windows만 못 들어가는 경우라면, 복구 환경에서 안전 모드나 시스템 복원을 시도합니다.</p>
+        <ul>
+          <li>부팅 중 <strong>Enter</strong> 반복 → Startup Interrupt Menu → <strong>F11</strong>로 복구 환경(WinRE) 진입 (Lenovo Startup Interrupt Menu 기준).</li>
+          <li>Windows가 잠깐이라도 보인다면 <strong>Shift 키를 누른 채 '다시 시작'</strong> → 고급 옵션 → 시작 설정 → <strong>안전 모드(F4)</strong>.</li>
+          <li>안전 모드에서 화면이 정상으로 나오면 최근 설치한 그래픽 드라이버·소프트웨어 충돌일 가능성이 큽니다. 최신 드라이버를 Lenovo 지원 페이지에서 모델명·시리얼 번호로 찾아 재설치하세요.</li>
+        </ul>
+
+        <h2 id="sec-9">9. 8단계: 서비스 인계 기준과 데이터 백업</h2>
+        <p>아래 항목 중 하나라도 해당하면 집에서 더 반복하지 말고 Lenovo 서비스센터 점검을 받는 것이 안전합니다.</p>
+        <ul class="checklist">
+          <li>BIOS 화면과 LCD 자가진단 색상이 둘 다 안 보인다</li>
+          <li>외부 모니터로도 아무 신호가 없다</li>
+          <li>전원 버튼·CapsLock·F1 불빛이 전혀 반응하지 않는다</li>
+          <li>반복되는 비프음, 과열, 타는 냄새, 팬이 전혀 돌지 않는 등 하드웨어 이상 징후가 있다</li>
+          <li>낙하·침수 이력이 있다</li>
+        </ul>
+        <p><strong>서비스 전 준비물</strong>:</p>
+        <ul>
+          <li>모델명과 시리얼 번호(바닥면 라벨 또는 BIOS 첫 화면) → Lenovo 지원 사이트(<code>pcsupport.lenovo.com</code>)에서 보증 기간 확인</li>
+          <li>LCD 자가진단 결과(색상이 표시되었는지 여부) — 상담 시 전달하면 진단이 빨라집니다</li>
+          <li>중요 데이터 백업: 저장장치(SSD)를 USB 외장 케이스에 연결해 다른 PC에서 꺼내거나, 부팅 가능한 복구 USB로 접근합니다. BitLocker 등 디스크 암호화를 쓴다면 <strong>복구 키</strong>를 미리 확인하세요.</li>
+        </ul>
+        <div class="callout danger">
+          <strong>✕ 하지 말아야 할 것</strong>
+          <p>보증 기간 중에는 임의로 하판을 열어 배터리·SSD를 분해하지 말고, 긴급 리셋 홀에 바늘이나 드라이버를 넣지 마세요. 데이터 초기화(공장 초기화)도 백업 전에는 진행하지 않습니다.</p>
+        </div>
+
+        <h2 id="sec-10">10. 자주 묻는 질문(FAQ)</h2>
+        <div class="faq">
+          <details>
+            <summary>전원은 켜지는데 화면만 검은색입니다. 가장 먼저 무엇을 해야 하나요?</summary>
+            <div class="answer"><p>AC 어댑터와 케이블 상태를 확인한 뒤, 모든 케이블을 분리하고 전원 버튼을 약 30초간 길게 눌러 잔류 전력을 방전하세요. 이후 충전기를 연결해 다시 켜 봅니다. 이어서 4단계(긴급 리셋 홀), 5단계(그래픽 드라이버 재시작) 순으로 진행합니다.</p></div>
+          </details>
+          <details>
+            <summary>ThinkPad의 CapsLock이나 F1 불빛이 켜지는 것은 무슨 뜻인가요?</summary>
+            <div class="answer"><p>F1 불빛은 FnLock(Fn+Esc로 전환) 상태, CapsLock 불빛은 Caps Lock 상태를 나타냅니다. 불빛이 켜지고 꺼진다면 키보드와 임베디드 컨트롤러에 전원이 들어와 있다는 뜻으로, 본체 전원은 들어오는데 화면 출력이 되지 않는 상태일 가능성이 큽니다.</p></div>
+          </details>
+          <details>
+            <summary>긴급 리셋 홀은 어디에 있고 어떻게 사용하나요?</summary>
+            <div class="answer"><p>일부 ThinkPad 모델의 바닥면이나 측면에 있습니다. AC 전원을 분리한 뒤 펴진 종이클립을 홀에 넣어 전원 공급을 일시 차단하고, AC 전원을 연결한 뒤 전원을 켭니다. 모델별 위치는 사용자 설명서의 Bottom view에서 확인하세요. 홀이 없는 모델도 있습니다.</p></div>
+          </details>
+          <details>
+            <summary>그래픽 드라이버 재시작은 어떻게 하나요?</summary>
+            <div class="answer"><p>Windows에서 Windows 로고 키 + Ctrl + Shift + B를 누르면 그래픽 드라이버가 재시작됩니다. 화면이 잠시 깜빡이고 모델에 따라 짧은 비프음이 날 수 있습니다.</p></div>
+          </details>
+          <details>
+            <summary>LCD 자가진단은 어떻게 실행하나요?</summary>
+            <div class="answer"><p>AC 어댑터를 연결한 상태에서 전원 버튼을 약 7초 눌러 끈 뒤, Fn + 왼쪽 Ctrl + 전원 버튼을 동시에 누릅니다. 화면에 5가지 단색이 차례로 표시되면 LCD가 정상, 표시되지 않으면 LCD 고장입니다. 지원 여부와 키 조합은 모델에 따라 다를 수 있습니다.</p></div>
+          </details>
+          <details>
+            <summary>외부 모니터는 정상인데 내장 화면만 검어요.</summary>
+            <div class="answer"><p>내장 패널·패널 케이블·백라이트 문제일 가능성이 큽니다. LCD 자가진단을 실행해 결과를 메모해 두고, 보증 기간과 시리얼 번호를 확인해 Lenovo 서비스에 문의하세요.</p></div>
+          </details>
+        </div>
+
+        <div class="sources" id="sec-11">
+          <h2>확인 기준일과 공식 출처</h2>
+          <p style="margin:0 0 10px;font-size:14px;color:var(--muted);">확인 기준일: 2026년 12월 30일. 아래 Lenovo 공식 문서를 확인해 작성했습니다.</p>
+          <ul>
+            <li>Lenovo, <a href="https://download.lenovo.com/pccbbs/mobiles_pdf/t14s_gen_2_x13_gen_2_ug_en.pdf" rel="noopener" target="_blank">ThinkPad T14s Gen 2 / X13 Gen 2 User Guide (Emergency-reset hole, Bottom view)</a></li>
+            <li>Lenovo, <a href="https://download.lenovo.com/manual/thinkpad_x9_15/user_guide/en/Frequently_asked_questions.html" rel="noopener" target="_blank">ThinkPad X9-15 1st Gen 사용자 설명서 — Frequently asked questions(No power, Black screen)</a></li>
+            <li>Lenovo, <a href="https://download.lenovo.com/manual/thinkpad_t14g5_t16g3_p14sg5/ug/html_en/en/Frequently_asked_questions.html" rel="noopener" target="_blank">ThinkPad T14 Gen 5 / T16 Gen 3 — Frequently asked questions(LCD Self-Test, stops responding)</a></li>
+            <li>Lenovo, <a href="https://download.lenovo.com/manual/thinkpad_l13_2in1_g5/ug/html_en/en/Frequently_asked_questions.html" rel="noopener" target="_blank">ThinkPad L13 2-in-1 Gen 5 — Frequently asked questions</a></li>
+            <li>Lenovo CDRT Docs, <a href="https://docs.lenovocdrt.com/ref/bios/startup_menu/" rel="noopener" target="_blank">Startup Interrupt Menu (F1 BIOS, F10 진단, F11 복구, F12 부팅 장치)</a></li>
+            <li>Lenovo, <a href="https://download.lenovo.com/pccbbs/pubs/tp_z13_z16/html/html_ko/moreinfo_advanced_setting.html" rel="noopener" target="_blank">ThinkPad UEFI BIOS 메뉴 실행(F1)</a></li>
+            <li>Lenovo 코리아, <a href="https://www.lenovo.com/kr/ko/glossary/start/" rel="noopener" target="_blank">컴퓨터를 어떻게 시작하나요?(안전 모드·부팅 메뉴)</a></li>
+            <li>Lenovo 지원, <a href="https://pcsupport.lenovo.com/supportphonelist" rel="noopener" target="_blank">Lenovo 고객센터 연락처</a></li>
+          </ul>
+        </div>
+
+        <p class="disclaimer">이 글은 일반적인 정보 제공을 목적으로 하며, 모델과 BIOS 버전에 따라 메뉴·키 조합·절차가 다를 수 있습니다. 작업 전 사용자 설명서를 확인하고, 보증 기간 중에는 임의 분해를 피하세요. 데이터 손실 위험이 있는 작업은 백업 후 진행하세요.</p>
+      </div>
+    </article>
+
+    <section class="related" aria-label="관련 글">
+      <h2>함께 보면 좋은 글</h2>
+      <div class="post-grid">
+        <a class="card" href="/posts/2026-year-end-tax-card-deduction/">
+          <span class="badge tax">절세·금융</span>
+          <h3>2026년 귀속 연말정산 신용카드·체크카드 소득공제 한도와 황금비율 총정리</h3>
+          <p>자녀 수별 한도, 공제율, 추가공제와 25% 문턱 황금비율을 계산 예시로.</p>
+          <span class="meta"><time datetime="2026-12-30">2026.12.30</time><span class="more">읽기 →</span></span>
+        </a>
+        <a class="card" href="/posts/2027-minimum-wage-salary-table/">
+          <span class="badge gov">정부지원</span>
+          <h3>2027년 최저임금 확정 시급·일급·월급·주휴수당 계산표</h3>
+          <p>시급 10,700원, 월 환산 2,236,300원. 주휴수당과 2027년 4대보험 참고표까지.</p>
+          <span class="meta"><time datetime="2026-12-30">2026.12.30</time><span class="more">읽기 →</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">✓</span><span>체크노트</span></a>
+          <p>생활·IT·절세·정부지원 정보를 공식 자료 기준으로 정리하는 블로그입니다. 이 사이트는 일반 정보 제공 목적이며, 세무·법률 자문이 아닙니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>메뉴</h4>
+          <ul>
+            <li><a href="/">홈</a></li>
+            <li><a href="/about/">블로그 소개</a></li>
+            <li><a href="/contact/">문의·정정 요청</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>정책</h4>
+          <ul>
+            <li><a href="/privacy/">개인정보처리방침</a></li>
+            <li><a href="/sitemap.xml">사이트맵</a></li>
+            <li><a href="mailto:whyyoujinx1011@gmail.com">whyyoujinx1011@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 체크노트 (CheckNote). All rights reserved.</span>
+        <span>확인 기준일 기준으로 작성 · 공식 기관 안내가 우선합니다.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
